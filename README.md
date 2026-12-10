@@ -16,6 +16,7 @@ It runs as a scheduled GitHub Actions workflow, by default every 15 minutes.
 - It does not generate buy/sell instructions, entries, stop-losses, take-profits, or place orders.
 - Yahoo Finance chart data may be delayed, incomplete, or unavailable. It is not an exchange-grade guaranteed real-time feed.
 - A scheduled GitHub Actions job is not a continuously running server. GitHub may delay scheduled runs.
+- Future-dated provider timestamps are not labelled recent. If a quote fails, the last successful comparison price is retained.
 - Do not use the output to make financial decisions.
 
 ## Install in a private GitHub repository

@@ -56,7 +56,8 @@ def fetch_quote(name: str, symbol: str) -> dict:
         "currency": meta.get("currency", "unknown"),
         "quote_time_utc": quote_time.isoformat(),
         "age_minutes": round(age_minutes, 1),
-        "freshness": "recent" if age_minutes <= 20 else "possibly delayed/stale",
+        "timestamp_check": "valid" if age_minutes >= 0 else "future-dated",
+        "freshness": "recent" if 0 <= age_minutes <= 20 else "possibly delayed/stale",
         "provider": "Yahoo Finance chart endpoint",
         "feed_note": "May be delayed; not an exchange-grade real-time feed.",
     }
