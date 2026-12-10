@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b16">
+  <meta name="description" content="Educational market observation dashboard for forex and BTC/USD.">
+  <title>AI Market Watcher | Dashboard</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07130f;
+      --panel: #10231c;
+      --panel2: #142b23;
+      --line: #244438;
+      --text: #edf7f1;
+      --muted: #9db5a8;
+      --green: #64d69b;
+      --red: #ff8b8b;
+      --amber: #f4c66d;
+      --blue: #8ec8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: radial-gradient(ellipse at top, #123327 0, var(--bg) 52%);
+      color: var(--text); font: 15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    .wrap { width: min(1120px, 100% - 28px); margin: 0 auto; padding: 24px 0 48px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; margin-bottom:22px; }
+    .brand { display:flex; gap:12px; align-items:center; }
+    .mark { width:42px; height:42px; border-radius:13px; display:grid; place-items:center; background:#1d4937; color:var(--green); font-weight:800; font-size:20px; }
+    h1 { margin:0; font-size:clamp(21px,4vw,30px); letter-spacing:-.5px; }
+    .sub { color:var(--muted); font-size:13px; margin-top:2px; }
+    .status { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:13px; }
+    .dot { width:8px; height:8px; border-radius:50%; background:var(--amber); display:inline-block; }
+    .dot.ok { background:var(--green); }
+    .dot.bad { background:var(--red); }
+    .notice { border:1px solid #69532c; background:#2b2415; color:#f4dfb2; padding:12px 14px; border-radius:12px; margin:0 0 18px; font-size:13px; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:12px; margin:24px 0 12px; }
+    h2 { font-size:17px; margin:0; }
+    .muted { color:var(--muted); font-size:12px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(205px,1fr)); gap:12px; }
+    .card { background:linear-gradient(145deg,var(--panel2),var(--panel)); border:1px solid var(--line); border-radius:15px; padding:15px; min-width:0; }
+    .instrument { color:var(--muted); font-size:13px; font-weight:650; }
+    .price { font-size:clamp(22px,4vw,29px); font-weight:750; letter-spacing:-.7px; margin:5px 0 1px; overflow-wrap:anywhere; }
+    .delta { font-size:13px; font-weight:650; }
+    .up { color:var(--green); } .down { color:var(--red); } .flat { color:var(--muted); }
+    .meta { color:var(--muted); font-size:11px; margin-top:9px; display:flex; justify-content:space-between; gap:8px; }
+    .pill { display:inline-block; padding:3px 8px; border-radius:99px; background:#1c3b2e; color:#b8f0d0; font-size:11px; white-space:nowrap; }
+    .pill.warn { background:#493a1c; color:#f4d48c; }
+    .pill.bad { background:#482626; color:#ffb4b4; }
+    .analysis-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; }
+    .analysis-card h3 { margin:0 0 9px; font-size:15px; }
+    .analysis-row { display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-top:1px solid #244438; font-size:13px; }
+    .analysis-row span:first-child { color:var(--muted); }
+    .chartbox { overflow:hidden; }
+    .chartbox svg { width:100%; height:130px; display:block; margin-top:8px; }
+    .chart-empty { height:130px; display:grid; place-items:center; color:var(--muted); font-size:12px; text-align:center; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; min-width:590px; font-size:13px; }
+    th,td { padding:10px 9px; border-bottom:1px solid var(--line); text-align:left; }
+    th { color:var(--muted); font-weight:600; }
+    .report-list { margin:0; padding-left:18px; color:var(--muted); font-size:13px; }
+    .empty { color:var(--muted); font-size:13px; }
+    footer { border-top:1px solid var(--line); margin-top:26px; padding-top:16px; color:var(--muted); font-size:11px; }
+    button { border:1px solid var(--line); color:var(--text); background:#17372a; border-radius:10px; padding:8px 12px; font:inherit; cursor:pointer; }
+    button:active { transform:translateY(1px); }
+    @media (max-width:520px) {
+      .wrap { width:min(100% - 20px,1120px); padding-top:17px; }
+      header { align-items:flex-start; }
+      .status { width:100%; }
+      .card { padding:13px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand">
+        <div class="mark">MW</div>
+        <div>
+          <h1>AI Market Watcher</h1>
+          <div class="sub">Educational market observation dashboard</div>
+        </div>
+      </div>
+      <div class="status"><span id="statusDot" class="dot"></span><span id="statusText">Loading latest report…</span><button id="refreshBtn" type="button">Refresh</button></div>
+    </header>
+
+    <div class="notice">
+      <strong>Observation only — not trading advice.</strong>
+      Data may be delayed or incomplete. This dashboard does not provide buy/sell instructions, entries, stop-losses, take-profits, forecasts, or order execution.
+    </div>
+
+    <div class="section-head">
+      <div><h2>Market observations</h2><div class="muted">Latest prices recorded by the scheduled workflow</div></div>
+      <div id="reportTime" class="muted">Report time: —</div>
+    </div>
+    <section id="marketGrid" class="grid">
+      <div class="card empty">Loading market observations…</div>
+    </section>
+
+    <div class="section-head">
+      <div><h2>Analysis overview</h2><div class="muted">Descriptions calculated from stored observations</div></div>
+    </div>
+    <section id="analysisGrid" class="analysis-grid">
+      <div class="card empty">Loading analysis…</div>
+    </section>
+
+    <div class="section-head">
+      <div><h2>Observation history</h2><div class="muted">Recent stored prices, when available</div></div>
+    </div>
+    <section id="chartsGrid" class="grid">
+      <div class="card empty">Loading history…</div>
+    </section>
+
+    <div class="section-head">
+      <div><h2>Latest alerts</h2><div class="muted">Data-quality and movement observations</div></div>
+    </div>
+    <section class="card">
+      <ul id="alertsList" class="report-list"><li>Loading alerts…</li></ul>
+    </section>
+
+    <div class="section-head">
+      <div><h2>Report details</h2></div>
+    </div>
+    <section class="card table-wrap">
+      <table>
+        <thead><tr><th>Instrument</th><th>Trend</th><th>Volatility</th><th>Data quality</th><th>Movement flag</th></tr></thead>
+        <tbody id="detailsBody"><tr><td colspan="5">Loading…</td></tr></tbody>
+      </table>
+    </section>
+
+    <footer>
+      Source: the project's latest_report.json and history.json files. The dashboard refreshes its display every 60 seconds; the market collection workflow is scheduled separately (normally every 15 minutes). A page refresh does not force a new market-data collection.
+    </footer>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const instruments = ["EUR/USD", "GBP/USD", "USD/JPY", "AUD/USD", "BTC/USD"];
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+      })[ch]);
+    }
+    function fmtPrice(name, price) {
+      if (price == null || !Number.isFinite(Number(price))) return "Unavailable";
+      const digits = name === "BTC/USD" ? 2 : name === "USD/JPY" ? 3 : 5;
+      return Number(price).toLocaleString(undefined, {minimumFractionDigits:digits, maximumFractionDigits:digits});
+    }
+    function fmtPct(value) {
+      if (value == null || !Number.isFinite(Number(value))) return "—";
+      const n = Number(value);
+      return `${n > 0 ? "+" : ""}${n.toFixed(4)}%`;
+    }
+    function pill(text, kind="") {
+      return `<span class="pill ${kind}">${escapeHtml(text)}</span>`;
+    }
+    function trendLabel(value) {
+      return ({
+        upward:"Upward", downward:"Downward", sideways:"Sideways",
+        insufficient_history:"Building history", unavailable:"Unavailable"
+      })[value] || "Not assessed";
+    }
+    function freshnessPill(item) {
+      if (item.freshness === "recent" && item.timestamp_check === "valid") return pill("Recent");
+      if (item.freshness === "unavailable") return pill("Unavailable","bad");
+      return pill("Check timestamp","warn");
+    }
+    function renderMarkets(report) {
+      const byName = Object.fromEntries((report.observations || []).map(x => [x.instrument,x]));
+      $("marketGrid").innerHTML = instruments.map(name => {
+        const item = byName[name] || {};
+        const change = item.change_since_previous_check_pct;
+        const changeClass = change == null || Number(change) === 0 ? "flat" : Number(change) > 0 ? "up" : "down";
+        const changeLabel = change == null ? "No comparison yet" : `${fmtPct(change)} since previous check`;
+        return `<article class="card">
+          <div class="instrument">${escapeHtml(name)}</div>
+          <div class="price">${fmtPrice(name,item.price)}</div>
+          <div class="delta ${changeClass}">${escapeHtml(changeLabel)}</div>
+          <div class="meta"><span>${freshnessPill(item)}</span><span>${item.age_minutes == null ? "Age —" : `${escapeHtml(item.age_minutes)} min old`}</span></div>
+          <div class="meta"><span>${escapeHtml(item.provider || "No provider data")}</span><span>${item.quote_time_utc ? escapeHtml(new Date(item.quote_time_utc).toLocaleTimeString()) : "No quote time"}</span></div>
+        </article>`;
+      }).join("");
+    }
+    function renderAnalysis(report) {
+      const analysis = report.analysis || [];
+      $("analysisGrid").innerHTML = instruments.map(name => {
+        const item = analysis.find(x => x.instrument === name) || {};
+        const trend = item.trend || {};
+        const vol = item.volatility || {};
+        const volText = vol.stddev_of_interval_changes_pct == null ? "Insufficient history" : `${Number(vol.stddev_of_interval_changes_pct).toFixed(5)}%`;
+        const movement = item.movement_flag || "Not assessed";
+        const quality = item.data_quality || "Unknown";
+        return `<article class="card analysis-card">
+          <h3>${escapeHtml(name)}</h3>
+          <div class="analysis-row"><span>Trend description</span><strong>${escapeHtml(trendLabel(trend.direction))}</strong></div>
+          <div class="analysis-row"><span>Window change</span><strong>${trend.period_change_pct == null ? "—" : escapeHtml(fmtPct(trend.period_change_pct))}</strong></div>
+          <div class="analysis-row"><span>Volatility measure</span><strong>${escapeHtml(volText)}</strong></div>
+          <div class="analysis-row"><span>Movement check</span><strong>${escapeHtml(movement.replaceAll("_"," "))}</strong></div>
+          <div class="analysis-row"><span>Data quality</span><strong>${escapeHtml(quality.replaceAll("_"," "))}</strong></div>
+          <div class="muted" style="margin-top:9px">${escapeHtml(trend.note || "Descriptive data only.")}</div>
+        </article>`;
+      }).join("");
+    }
+    function makeSparkline(points) {
+      const values = points.map(p => Number(p.price)).filter(Number.isFinite);
+      if (values.length < 2) return `<div class="chart-empty">History is building. At least two unique fresh observations are needed.</div>`;
+      const w = 320, h = 112, pad = 8;
+      let min = Math.min(...values), max = Math.max(...values);
+      if (max === min) { max += 1; min -= 1; }
+      const coords = values.map((v,i) => {
+        const x = pad + i * (w - 2*pad) / (values.length - 1);
+        const y = h - pad - ((v-min)/(max-min)) * (h - 2*pad);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(" ");
+      return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Historical observation sparkline"><polyline points="${coords}" fill="none" stroke="#64d69b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${coords.split(" ").at(-1).split(",")[0]}" cy="${coords.split(" ").at(-1).split(",")[1]}" r="3.5" fill="#8ec8ff"/></svg>`;
+    }
+    function renderCharts(history) {
+      $("chartsGrid").innerHTML = instruments.map(name => {
+        const points = Array.isArray(history[name]) ? history[name] : [];
+        const last = points.length ? points[points.length-1] : null;
+        return `<article class="card chartbox">
+          <div class="instrument">${escapeHtml(name)}</div>
+          ${makeSparkline(points)}
+          <div class="meta"><span>${points.length} stored observations</span><span>${last ? escapeHtml(fmtPrice(name,last.price)) : "No history yet"}</span></div>
+        </article>`;
+      }).join("");
+    }
+    function renderDetails(report) {
+      const analysis = report.analysis || [];
+      $("detailsBody").innerHTML = instruments.map(name => {
+        const a = analysis.find(x => x.instrument === name) || {};
+        return `<tr>
+          <td>${escapeHtml(name)}</td>
+          <td>${escapeHtml(trendLabel(a.trend?.direction))}</td>
+          <td>${a.volatility?.stddev_of_interval_changes_pct == null ? "—" : escapeHtml(Number(a.volatility.stddev_of_interval_changes_pct).toFixed(5)+"%")}</td>
+          <td>${escapeHtml(a.data_quality || "Unknown")}</td>
+          <td>${escapeHtml(a.movement_flag || "Not assessed")}</td>
+        </tr>`;
+      }).join("");
+    }
+    function renderAlerts(report) {
+      const alerts = Array.isArray(report.alerts) ? report.alerts : [];
+      $("alertsList").innerHTML = alerts.length
+        ? alerts.map(a => `<li>${escapeHtml(a)}</li>`).join("")
+        : "<li>No alerts in the latest report.</li>";
+    }
+    async function loadDashboard() {
+      $("statusText").textContent = "Refreshing report…";
+      $("statusDot").className = "dot";
+      try {
+        const stamp = Date.now();
+        const [reportResponse, historyResponse] = await Promise.all([
+          fetch(`latest_report.json?v=${stamp}`, {cache:"no-store"}),
+          fetch(`history.json?v=${stamp}`, {cache:"no-store"})
+        ]);
+        if (!reportResponse.ok) throw new Error(`Report file returned HTTP ${reportResponse.status}`);
+        const report = await reportResponse.json();
+        const history = historyResponse.ok ? await historyResponse.json() : {};
+        renderMarkets(report);
+        renderAnalysis(report);
+        renderCharts(history);
+        renderDetails(report);
+        renderAlerts(report);
+        $("reportTime").textContent = `Report: ${report.generated_at_utc ? new Date(report.generated_at_utc).toLocaleString() : "time unavailable"}`;
+        $("statusText").textContent = "Dashboard connected";
+        $("statusDot").className = "dot ok";
+      } catch (error) {
+        $("statusText").textContent = "Could not load report";
+        $("statusDot").className = "dot bad";
+        $("marketGrid").innerHTML = `<div class="card empty">Unable to load latest_report.json. Check that GitHub Pages is enabled and that this page is published from the repository root. Details: ${escapeHtml(error.message)}</div>`;
+      }
+    }
+    $("refreshBtn").addEventListener("click", loadDashboard);
+    loadDashboard();
+    setInterval(loadDashboard, 60000);
+  </script>
+</body>
+</html>

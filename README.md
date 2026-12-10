@@ -77,3 +77,22 @@ The configured interval observation thresholds are 0.25% for the four FX pairs a
 - If trend is `insufficient_history`, allow more fresh scheduled observations to accumulate.
 - If scheduled runs do not start on time, use the manual workflow trigger to test.
 - Never share repository secrets, bot tokens, or passwords in chat.
+
+
+## Mobile dashboard (Version 3)
+
+The repository now includes `index.html`, a responsive dashboard that reads `latest_report.json` and `history.json`. It displays the latest collected prices, freshness labels, descriptive analysis, history sparklines, alerts, and report details. It refreshes the page data every 60 seconds, but does not trigger a new data collection.
+
+### Publish the dashboard with GitHub Pages
+
+1. Upload all files from this ZIP to the root of the existing repository, replacing the older files. Keep `.github/workflows/monitor.yml` in its folder.
+2. Commit the changes to the `main` branch.
+3. Open the repository's **Settings → Pages**.
+4. Under **Build and deployment**, choose **Deploy from a branch**.
+5. Select branch **main** and folder **/(root)**, then save.
+6. Wait for GitHub Pages to publish the site. The Pages section will show the published URL.
+7. Open that URL on your Android phone. In Chrome, use the browser menu and choose **Add to Home screen** if you want a home-screen shortcut.
+
+If the repository is private, Pages availability depends on the GitHub plan and repository settings. Do not make the repository public if it contains secrets or private information. Never place API keys, bot tokens, or passwords in `index.html`, JSON reports, or committed files.
+
+The dashboard is a static read-only view. It does not send push notifications and a browser refresh does not force GitHub Actions to fetch new prices.
