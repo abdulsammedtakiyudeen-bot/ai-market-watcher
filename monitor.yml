@@ -1,0 +1,41 @@
+name: Educational Market Watch
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Collect market observations
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python app.py
+
+      - name: Save comparison state
+        run: |
+          git config user.name "market-watcher-bot"
+          git config user.email "market-watcher-bot@users.noreply.github.com"
+          git add state.json latest_report.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update market observation report"
+            git push
+          fi
