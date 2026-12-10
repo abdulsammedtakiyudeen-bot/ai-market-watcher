@@ -6,6 +6,7 @@ on:
       - main
     paths-ignore:
       - "state.json"
+      - "history.json"
       - "latest_report.json"
   schedule:
     - cron: "*/15 * * * *"
@@ -36,11 +37,11 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python app.py
 
-      - name: Save comparison state
+      - name: Save comparison state, history and report
         run: |
           git config user.name "market-watcher-bot"
           git config user.email "market-watcher-bot@users.noreply.github.com"
-          git add state.json latest_report.json
+          git add state.json history.json latest_report.json
           if ! git diff --cached --quiet; then
             git commit -m "Update market observation report"
             git push
