@@ -1,0 +1,69 @@
+{
+  "generated_at_utc": "2026-12-10T09:14:49.626481+00:00",
+  "purpose": "Educational market observation only; no trading instructions.",
+  "session_windows": "London and New York, interpreted in Ghana time (UTC+0); session hours shift with daylight-saving changes.",
+  "data_quality_warning": "Yahoo Finance chart data may be delayed, incomplete, or unavailable. Verify timestamps and provider terms.",
+  "observations": [
+    {
+      "instrument": "EUR/USD",
+      "symbol": "EURUSD=X",
+      "price": 1.086130142211914,
+      "currency": "USD",
+      "quote_time_utc": "2026-12-10T09:14:10+00:00",
+      "age_minutes": 0.7,
+      "freshness": "recent",
+      "provider": "Yahoo Finance chart endpoint",
+      "feed_note": "May be delayed; not an exchange-grade real-time feed.",
+      "change_since_previous_check_pct": null
+    },
+    {
+      "instrument": "GBP/USD",
+      "symbol": "GBPUSD=X",
+      "price": 1.3026939630508423,
+      "currency": "USD",
+      "quote_time_utc": "2026-12-10T09:14:10+00:00",
+      "age_minutes": 0.7,
+      "freshness": "recent",
+      "provider": "Yahoo Finance chart endpoint",
+      "feed_note": "May be delayed; not an exchange-grade real-time feed.",
+      "change_since_previous_check_pct": null
+    },
+    {
+      "instrument": "USD/JPY",
+      "symbol": "USDJPY=X",
+      "price": 161.11900329589844,
+      "currency": "JPY",
+      "quote_time_utc": "2026-12-10T09:14:49+00:00",
+      "age_minutes": 0.0,
+      "freshness": "recent",
+      "provider": "Yahoo Finance chart endpoint",
+      "feed_note": "May be delayed; not an exchange-grade real-time feed.",
+      "change_since_previous_check_pct": null
+    },
+    {
+      "instrument": "AUD/USD",
+      "symbol": "AUDUSD=X",
+      "price": 0.6576351523399353,
+      "currency": "USD",
+      "quote_time_utc": "2026-12-10T09:14:10+00:00",
+      "age_minutes": 0.7,
+      "freshness": "recent",
+      "provider": "Yahoo Finance chart endpoint",
+      "feed_note": "May be delayed; not an exchange-grade real-time feed.",
+      "change_since_previous_check_pct": null
+    },
+    {
+      "instrument": "BTC/USD",
+      "symbol": "BTC-USD",
+      "price": 47601.05859375,
+      "currency": "USD",
+      "quote_time_utc": "2026-12-10T09:14:45+00:00",
+      "age_minutes": 0.1,
+      "freshness": "recent",
+      "provider": "Yahoo Finance chart endpoint",
+      "feed_note": "May be delayed; not an exchange-grade real-time feed.",
+      "change_since_previous_check_pct": null
+    }
+  ],
+  "alerts": []
+}
