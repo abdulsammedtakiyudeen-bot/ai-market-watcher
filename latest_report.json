@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-10T09:29:40.953596+00:00",
+  "generated_at_utc": "2026-12-10T09:30:55.292905+00:00",
   "purpose": "Educational market observation only; no trading instructions.",
   "session_windows": "The workflow runs on its schedule throughout the day; London and New York session context is not yet used to filter runs.",
   "data_quality_warning": "Yahoo Finance chart data may be delayed, incomplete, or unavailable. Freshness checks use provider timestamps and do not guarantee real-time accuracy.",
@@ -7,67 +7,67 @@
     {
       "instrument": "EUR/USD",
       "symbol": "EURUSD=X",
-      "price": 1.0866022109985352,
+      "price": 1.08672034740448,
       "currency": "USD",
-      "quote_time_utc": "2026-12-10T09:29:11+00:00",
-      "age_minutes": 0.5,
+      "quote_time_utc": "2026-12-10T09:30:11+00:00",
+      "age_minutes": 0.7,
       "timestamp_check": "valid",
       "freshness": "recent",
       "provider": "Yahoo Finance chart endpoint",
       "feed_note": "May be delayed; not an exchange-grade real-time feed.",
-      "change_since_previous_check_pct": -0.0109
+      "change_since_previous_check_pct": 0.0109
     },
     {
       "instrument": "GBP/USD",
       "symbol": "GBPUSD=X",
-      "price": 1.303033471107483,
+      "price": 1.3030503988265991,
       "currency": "USD",
-      "quote_time_utc": "2026-12-10T09:29:11+00:00",
-      "age_minutes": 0.5,
+      "quote_time_utc": "2026-12-10T09:30:11+00:00",
+      "age_minutes": 0.7,
       "timestamp_check": "valid",
       "freshness": "recent",
       "provider": "Yahoo Finance chart endpoint",
       "feed_note": "May be delayed; not an exchange-grade real-time feed.",
-      "change_since_previous_check_pct": -0.0104
+      "change_since_previous_check_pct": 0.0013
     },
     {
       "instrument": "USD/JPY",
       "symbol": "USDJPY=X",
-      "price": 161.1219940185547,
+      "price": 161.1060028076172,
       "currency": "JPY",
-      "quote_time_utc": "2026-12-10T09:29:40+00:00",
+      "quote_time_utc": "2026-12-10T09:30:54+00:00",
       "age_minutes": 0.0,
       "timestamp_check": "valid",
       "freshness": "recent",
       "provider": "Yahoo Finance chart endpoint",
       "feed_note": "May be delayed; not an exchange-grade real-time feed.",
-      "change_since_previous_check_pct": 0.0155
+      "change_since_previous_check_pct": -0.0099
     },
     {
       "instrument": "AUD/USD",
       "symbol": "AUDUSD=X",
-      "price": 0.6580678820610046,
+      "price": 0.6578947305679321,
       "currency": "USD",
-      "quote_time_utc": "2026-12-10T09:28:11+00:00",
-      "age_minutes": 1.5,
+      "quote_time_utc": "2026-12-10T09:30:11+00:00",
+      "age_minutes": 0.7,
       "timestamp_check": "valid",
       "freshness": "recent",
       "provider": "Yahoo Finance chart endpoint",
       "feed_note": "May be delayed; not an exchange-grade real-time feed.",
-      "change_since_previous_check_pct": -0.0066
+      "change_since_previous_check_pct": -0.0263
     },
     {
       "instrument": "BTC/USD",
       "symbol": "BTC-USD",
-      "price": 47688.6796875,
+      "price": 47613.0,
       "currency": "USD",
-      "quote_time_utc": "2026-12-10T09:29:39+00:00",
-      "age_minutes": 0.0,
+      "quote_time_utc": "2026-12-10T09:30:49+00:00",
+      "age_minutes": 0.1,
       "timestamp_check": "valid",
       "freshness": "recent",
       "provider": "Yahoo Finance chart endpoint",
       "feed_note": "May be delayed; not an exchange-grade real-time feed.",
-      "change_since_previous_check_pct": -0.0076
+      "change_since_previous_check_pct": -0.1587
     }
   ],
   "alerts": []
