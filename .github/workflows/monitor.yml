@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - "state.json"
+      - "latest_report.json"
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
