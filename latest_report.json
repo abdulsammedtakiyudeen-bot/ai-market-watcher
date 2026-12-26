@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26T18:54:28.620994+00:00",
+  "generated_at_utc": "2026-12-26T22:35:46.376366+00:00",
   "purpose": "Educational market observation and descriptive analysis only; no trading instructions.",
   "session_windows": "The workflow runs on its schedule throughout the day. London and New York session filtering is not yet implemented.",
   "data_quality_warning": "Yahoo Finance chart data may be delayed, incomplete, or unavailable. A recent provider timestamp does not guarantee real-time accuracy.",
@@ -16,7 +16,7 @@
       "price": 1.0704345703125,
       "currency": "USD",
       "quote_time_utc": "2026-12-25T22:25:00+00:00",
-      "age_minutes": 1229.5,
+      "age_minutes": 1450.8,
       "timestamp_check": "valid",
       "freshness": "possibly delayed/stale",
       "provider": "Yahoo Finance chart endpoint",
@@ -29,7 +29,7 @@
       "price": 1.2796396017074585,
       "currency": "USD",
       "quote_time_utc": "2026-12-25T22:25:00+00:00",
-      "age_minutes": 1229.5,
+      "age_minutes": 1450.8,
       "timestamp_check": "valid",
       "freshness": "possibly delayed/stale",
       "provider": "Yahoo Finance chart endpoint",
@@ -42,7 +42,7 @@
       "price": 161.8000030517578,
       "currency": "JPY",
       "quote_time_utc": "2026-12-25T08:15:00+00:00",
-      "age_minutes": 2079.5,
+      "age_minutes": 2300.8,
       "timestamp_check": "valid",
       "freshness": "possibly delayed/stale",
       "provider": "Yahoo Finance chart endpoint",
@@ -55,7 +55,7 @@
       "price": 0.6525711417198181,
       "currency": "USD",
       "quote_time_utc": "2026-12-25T23:25:00+00:00",
-      "age_minutes": 1169.5,
+      "age_minutes": 1390.8,
       "timestamp_check": "valid",
       "freshness": "possibly delayed/stale",
       "provider": "Yahoo Finance chart endpoint",
@@ -65,15 +65,15 @@
     {
       "instrument": "BTC/USD",
       "symbol": "BTC-USD",
-      "price": 49592.80078125,
+      "price": 49041.9609375,
       "currency": "USD",
-      "quote_time_utc": "2026-12-26T18:54:24+00:00",
+      "quote_time_utc": "2026-12-26T22:35:41+00:00",
       "age_minutes": 0.1,
       "timestamp_check": "valid",
       "freshness": "recent",
       "provider": "Yahoo Finance chart endpoint",
       "feed_note": "May be delayed; not an exchange-grade real-time feed.",
-      "change_since_previous_check_pct": 0.4157
+      "change_since_previous_check_pct": -1.1107
     }
   ],
   "analysis": [
@@ -157,26 +157,27 @@
       "instrument": "BTC/USD",
       "status": "available",
       "trend": {
-        "direction": "upward",
-        "period_change_pct": 0.3024,
+        "direction": "downward",
+        "period_change_pct": -1.4012,
         "observations_used": 8,
         "note": "Describes the retained observation window; it is not a prediction."
       },
       "volatility": {
         "return_observations": 7,
-        "stddev_of_interval_changes_pct": 0.87163,
+        "stddev_of_interval_changes_pct": 0.92102,
         "label": "descriptive_only"
       },
-      "movement_flag": "within_observation_threshold",
+      "movement_flag": "notable_observation",
       "observation_threshold_pct": 1.0,
       "data_quality": "recent_timestamp",
-      "history_points_retained": 56
+      "history_points_retained": 57
     }
   ],
   "alerts": [
-    "EUR/USD: quote timestamp is not confirmed recent (age 1229.5 minutes; status valid).",
-    "GBP/USD: quote timestamp is not confirmed recent (age 1229.5 minutes; status valid).",
-    "USD/JPY: quote timestamp is not confirmed recent (age 2079.5 minutes; status valid).",
-    "AUD/USD: quote timestamp is not confirmed recent (age 1169.5 minutes; status valid)."
+    "EUR/USD: quote timestamp is not confirmed recent (age 1450.8 minutes; status valid).",
+    "GBP/USD: quote timestamp is not confirmed recent (age 1450.8 minutes; status valid).",
+    "USD/JPY: quote timestamp is not confirmed recent (age 2300.8 minutes; status valid).",
+    "AUD/USD: quote timestamp is not confirmed recent (age 1390.8 minutes; status valid).",
+    "BTC/USD: observed fell 1.111% since the previous successful observation. Observation threshold: 1.00%. Not a trading signal."
   ]
 }
