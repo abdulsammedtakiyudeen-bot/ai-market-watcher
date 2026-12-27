@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26T22:35:46.376366+00:00",
+  "generated_at_utc": "2026-12-27T01:55:12.048657+00:00",
   "purpose": "Educational market observation and descriptive analysis only; no trading instructions.",
   "session_windows": "The workflow runs on its schedule throughout the day. London and New York session filtering is not yet implemented.",
   "data_quality_warning": "Yahoo Finance chart data may be delayed, incomplete, or unavailable. A recent provider timestamp does not guarantee real-time accuracy.",
@@ -16,7 +16,7 @@
       "price": 1.0704345703125,
       "currency": "USD",
       "quote_time_utc": "2026-12-25T22:25:00+00:00",
-      "age_minutes": 1450.8,
+      "age_minutes": 1650.2,
       "timestamp_check": "valid",
       "freshness": "possibly delayed/stale",
       "provider": "Yahoo Finance chart endpoint",
@@ -28,8 +28,8 @@
       "symbol": "GBPUSD=X",
       "price": 1.2796396017074585,
       "currency": "USD",
-      "quote_time_utc": "2026-12-25T22:25:00+00:00",
-      "age_minutes": 1450.8,
+      "quote_time_utc": "2026-12-25T23:59:00+00:00",
+      "age_minutes": 1556.2,
       "timestamp_check": "valid",
       "freshness": "possibly delayed/stale",
       "provider": "Yahoo Finance chart endpoint",
@@ -42,7 +42,7 @@
       "price": 161.8000030517578,
       "currency": "JPY",
       "quote_time_utc": "2026-12-25T08:15:00+00:00",
-      "age_minutes": 2300.8,
+      "age_minutes": 2500.2,
       "timestamp_check": "valid",
       "freshness": "possibly delayed/stale",
       "provider": "Yahoo Finance chart endpoint",
@@ -54,8 +54,8 @@
       "symbol": "AUDUSD=X",
       "price": 0.6525711417198181,
       "currency": "USD",
-      "quote_time_utc": "2026-12-25T23:25:00+00:00",
-      "age_minutes": 1390.8,
+      "quote_time_utc": "2026-12-25T23:59:00+00:00",
+      "age_minutes": 1556.2,
       "timestamp_check": "valid",
       "freshness": "possibly delayed/stale",
       "provider": "Yahoo Finance chart endpoint",
@@ -65,15 +65,15 @@
     {
       "instrument": "BTC/USD",
       "symbol": "BTC-USD",
-      "price": 49041.9609375,
+      "price": 49243.2109375,
       "currency": "USD",
-      "quote_time_utc": "2026-12-26T22:35:41+00:00",
+      "quote_time_utc": "2026-12-27T01:55:05+00:00",
       "age_minutes": 0.1,
       "timestamp_check": "valid",
       "freshness": "recent",
       "provider": "Yahoo Finance chart endpoint",
       "feed_note": "May be delayed; not an exchange-grade real-time feed.",
-      "change_since_previous_check_pct": -1.1107
+      "change_since_previous_check_pct": 0.4104
     }
   ],
   "analysis": [
@@ -158,26 +158,25 @@
       "status": "available",
       "trend": {
         "direction": "downward",
-        "period_change_pct": -1.4012,
+        "period_change_pct": -0.1469,
         "observations_used": 8,
         "note": "Describes the retained observation window; it is not a prediction."
       },
       "volatility": {
         "return_observations": 7,
-        "stddev_of_interval_changes_pct": 0.92102,
+        "stddev_of_interval_changes_pct": 0.89859,
         "label": "descriptive_only"
       },
-      "movement_flag": "notable_observation",
+      "movement_flag": "within_observation_threshold",
       "observation_threshold_pct": 1.0,
       "data_quality": "recent_timestamp",
-      "history_points_retained": 57
+      "history_points_retained": 58
     }
   ],
   "alerts": [
-    "EUR/USD: quote timestamp is not confirmed recent (age 1450.8 minutes; status valid).",
-    "GBP/USD: quote timestamp is not confirmed recent (age 1450.8 minutes; status valid).",
-    "USD/JPY: quote timestamp is not confirmed recent (age 2300.8 minutes; status valid).",
-    "AUD/USD: quote timestamp is not confirmed recent (age 1390.8 minutes; status valid).",
-    "BTC/USD: observed fell 1.111% since the previous successful observation. Observation threshold: 1.00%. Not a trading signal."
+    "EUR/USD: quote timestamp is not confirmed recent (age 1650.2 minutes; status valid).",
+    "GBP/USD: quote timestamp is not confirmed recent (age 1556.2 minutes; status valid).",
+    "USD/JPY: quote timestamp is not confirmed recent (age 2500.2 minutes; status valid).",
+    "AUD/USD: quote timestamp is not confirmed recent (age 1556.2 minutes; status valid)."
   ]
 }
