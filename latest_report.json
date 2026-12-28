@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-28T11:21:14.449350+00:00",
+  "generated_at_utc": "2026-12-28T21:37:43.280827+00:00",
   "purpose": "Educational market observation and descriptive analysis only; no trading instructions.",
   "session_windows": "The workflow runs on its schedule throughout the day. London and New York session filtering is not yet implemented.",
   "data_quality_warning": "Yahoo Finance chart data may be delayed, incomplete, or unavailable. A recent provider timestamp does not guarantee real-time accuracy.",
@@ -13,67 +13,67 @@
     {
       "instrument": "EUR/USD",
       "symbol": "EURUSD=X",
-      "price": 1.068376064300537,
+      "price": 1.0672358274459839,
       "currency": "USD",
-      "quote_time_utc": "2026-12-28T11:20:42+00:00",
-      "age_minutes": 0.5,
+      "quote_time_utc": "2026-12-28T21:36:45+00:00",
+      "age_minutes": 1.0,
       "timestamp_check": "valid",
       "freshness": "recent",
       "provider": "Yahoo Finance chart endpoint",
       "feed_note": "May be delayed; not an exchange-grade real-time feed.",
-      "change_since_previous_check_pct": -0.0534
+      "change_since_previous_check_pct": -0.1067
     },
     {
       "instrument": "GBP/USD",
       "symbol": "GBPUSD=X",
-      "price": 1.2774492502212524,
+      "price": 1.2774165868759155,
       "currency": "USD",
-      "quote_time_utc": "2026-12-28T11:20:42+00:00",
-      "age_minutes": 0.5,
+      "quote_time_utc": "2026-12-28T21:36:45+00:00",
+      "age_minutes": 1.0,
       "timestamp_check": "valid",
       "freshness": "recent",
       "provider": "Yahoo Finance chart endpoint",
       "feed_note": "May be delayed; not an exchange-grade real-time feed.",
-      "change_since_previous_check_pct": 0.023
+      "change_since_previous_check_pct": -0.0026
     },
     {
       "instrument": "USD/JPY",
       "symbol": "USDJPY=X",
-      "price": 162.72000122070312,
+      "price": 162.72999572753906,
       "currency": "JPY",
-      "quote_time_utc": "2026-12-28T11:21:13+00:00",
-      "age_minutes": 0.0,
-      "timestamp_check": "valid",
-      "freshness": "recent",
-      "provider": "Yahoo Finance chart endpoint",
-      "feed_note": "May be delayed; not an exchange-grade real-time feed.",
-      "change_since_previous_check_pct": 0.4042
-    },
-    {
-      "instrument": "AUD/USD",
-      "symbol": "AUDUSD=X",
-      "price": 0.6500682234764099,
-      "currency": "USD",
-      "quote_time_utc": "2026-12-28T11:19:42+00:00",
-      "age_minutes": 1.5,
-      "timestamp_check": "valid",
-      "freshness": "recent",
-      "provider": "Yahoo Finance chart endpoint",
-      "feed_note": "May be delayed; not an exchange-grade real-time feed.",
-      "change_since_previous_check_pct": 0.1105
-    },
-    {
-      "instrument": "BTC/USD",
-      "symbol": "BTC-USD",
-      "price": 48319.33984375,
-      "currency": "USD",
-      "quote_time_utc": "2026-12-28T11:21:11+00:00",
+      "quote_time_utc": "2026-12-28T21:37:34+00:00",
       "age_minutes": 0.1,
       "timestamp_check": "valid",
       "freshness": "recent",
       "provider": "Yahoo Finance chart endpoint",
       "feed_note": "May be delayed; not an exchange-grade real-time feed.",
-      "change_since_previous_check_pct": -0.4048
+      "change_since_previous_check_pct": 0.0061
+    },
+    {
+      "instrument": "AUD/USD",
+      "symbol": "AUDUSD=X",
+      "price": 0.6514233946800232,
+      "currency": "USD",
+      "quote_time_utc": "2026-12-28T21:35:45+00:00",
+      "age_minutes": 2.0,
+      "timestamp_check": "valid",
+      "freshness": "recent",
+      "provider": "Yahoo Finance chart endpoint",
+      "feed_note": "May be delayed; not an exchange-grade real-time feed.",
+      "change_since_previous_check_pct": 0.2085
+    },
+    {
+      "instrument": "BTC/USD",
+      "symbol": "BTC-USD",
+      "price": 48729.01953125,
+      "currency": "USD",
+      "quote_time_utc": "2026-12-28T21:37:38+00:00",
+      "age_minutes": 0.1,
+      "timestamp_check": "valid",
+      "freshness": "recent",
+      "provider": "Yahoo Finance chart endpoint",
+      "feed_note": "May be delayed; not an exchange-grade real-time feed.",
+      "change_since_previous_check_pct": 0.8479
     }
   ],
   "analysis": [
@@ -81,99 +81,97 @@
       "instrument": "EUR/USD",
       "status": "available",
       "trend": {
-        "direction": "sideways",
-        "period_change_pct": 0.0107,
+        "direction": "downward",
+        "period_change_pct": -0.1814,
         "observations_used": 8,
         "note": "Describes the retained observation window; it is not a prediction."
       },
       "volatility": {
         "return_observations": 7,
-        "stddev_of_interval_changes_pct": 0.13946,
+        "stddev_of_interval_changes_pct": 0.13916,
         "label": "descriptive_only"
       },
       "movement_flag": "within_observation_threshold",
       "observation_threshold_pct": 0.25,
       "data_quality": "recent_timestamp",
-      "history_points_retained": 37
+      "history_points_retained": 38
     },
     {
       "instrument": "GBP/USD",
       "status": "available",
       "trend": {
-        "direction": "upward",
-        "period_change_pct": 0.2018,
+        "direction": "sideways",
+        "period_change_pct": 0.0217,
         "observations_used": 8,
         "note": "Describes the retained observation window; it is not a prediction."
       },
       "volatility": {
         "return_observations": 7,
-        "stddev_of_interval_changes_pct": 0.13753,
+        "stddev_of_interval_changes_pct": 0.12344,
         "label": "descriptive_only"
       },
       "movement_flag": "within_observation_threshold",
       "observation_threshold_pct": 0.25,
       "data_quality": "recent_timestamp",
-      "history_points_retained": 37
+      "history_points_retained": 38
     },
     {
       "instrument": "USD/JPY",
       "status": "available",
       "trend": {
         "direction": "upward",
-        "period_change_pct": 0.586,
+        "period_change_pct": 0.5009,
         "observations_used": 8,
         "note": "Describes the retained observation window; it is not a prediction."
       },
       "volatility": {
         "return_observations": 7,
-        "stddev_of_interval_changes_pct": 0.14816,
+        "stddev_of_interval_changes_pct": 0.15051,
         "label": "descriptive_only"
       },
-      "movement_flag": "notable_observation",
+      "movement_flag": "within_observation_threshold",
       "observation_threshold_pct": 0.25,
       "data_quality": "recent_timestamp",
-      "history_points_retained": 37
+      "history_points_retained": 38
     },
     {
       "instrument": "AUD/USD",
       "status": "available",
       "trend": {
         "direction": "downward",
-        "period_change_pct": -0.2535,
+        "period_change_pct": -0.1172,
         "observations_used": 8,
         "note": "Describes the retained observation window; it is not a prediction."
       },
       "volatility": {
         "return_observations": 7,
-        "stddev_of_interval_changes_pct": 0.19502,
+        "stddev_of_interval_changes_pct": 0.21103,
         "label": "descriptive_only"
       },
       "movement_flag": "within_observation_threshold",
       "observation_threshold_pct": 0.25,
       "data_quality": "recent_timestamp",
-      "history_points_retained": 39
+      "history_points_retained": 40
     },
     {
       "instrument": "BTC/USD",
       "status": "available",
       "trend": {
         "direction": "downward",
-        "period_change_pct": -1.4735,
+        "period_change_pct": -1.0442,
         "observations_used": 8,
         "note": "Describes the retained observation window; it is not a prediction."
       },
       "volatility": {
         "return_observations": 7,
-        "stddev_of_interval_changes_pct": 0.99784,
+        "stddev_of_interval_changes_pct": 1.04702,
         "label": "descriptive_only"
       },
       "movement_flag": "within_observation_threshold",
       "observation_threshold_pct": 1.0,
       "data_quality": "recent_timestamp",
-      "history_points_retained": 64
+      "history_points_retained": 65
     }
   ],
-  "alerts": [
-    "USD/JPY: observed rose 0.404% since the previous successful observation. Observation threshold: 0.25%. Not a trading signal."
-  ]
+  "alerts": []
 }
